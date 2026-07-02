@@ -15,13 +15,11 @@ window.ARTCLASS_DATA = {
 
   /* 1. 강사 포트폴리오 (video 필드가 있으면 영상 카드로 렌더링) */
   portfolio: [
-    { id: 'pf-video', title: '학원 소개 영상', technique: '영상', description: '영상으로 만나는 ArtClass의 수업 이야기.', video: 'https://www.youtube.com/embed/jkjPPEXZnv8?si=IoREFHM6ZiWqCbuM' },
-    { id: 'pf-01', title: '봄의 정원', technique: '수채화', description: '따뜻한 봄 햇살 아래 만개한 정원을 투명 수채 기법으로 표현한 작품입니다.', image: 'images/portfolio/pf-01.webp' },
-    { id: 'pf-02', title: '고요한 항구', technique: '유화', description: '저녁 무렵 항구의 정적을 두터운 임파스토 기법으로 담아낸 유화 작품입니다.', image: 'images/portfolio/pf-02.webp' },
-    { id: 'pf-03', title: '도시의 밤', technique: '아크릴', description: '네온이 번지는 도시의 밤 풍경을 선명한 아크릴 컬러로 완성했습니다.', image: 'images/portfolio/pf-03.webp' },
-    { id: 'pf-04', title: '정물 · 과일 바구니', technique: '색연필', description: '빛과 질감의 세밀한 표현을 색연필로 정교하게 묘사한 정물화입니다.', image: 'images/portfolio/pf-04.webp' },
-    { id: 'pf-05', title: '소녀의 초상', technique: '목탄 드로잉', description: '명암의 극적인 대비로 인물의 감정을 담아낸 목탄 드로잉 작품입니다.', image: 'images/portfolio/pf-05.webp' },
-    { id: 'pf-06', title: '겨울 숲', technique: '수채화', description: '눈 내린 겨울 숲의 차분한 색조를 번지기 기법으로 표현했습니다.', image: 'images/portfolio/pf-06.webp' },
+    { id: 'pf-video', title: '학원 소개 영상', technique: '영상', description: '영상으로 만나는 ArtClass의 수업 이야기.', video: 'https://www.youtube.com/embed/jkjPPEXZnv8?rel=0' },
+    { id: 'pf-01', title: '소녀', image: 'img/소녀.jpg' },
+    { id: 'pf-02', title: '수묵화', image: 'img/수묵화.png' },
+    { id: 'pf-03', title: '아련한 그때 전시회', image: 'img/아련한 그때.jpg' },
+    { id: 'pf-04', title: '아련한 그때 전시회', image: 'img/아련한그때1.jpg' },
   ],
 
   /* 2. 수상실적 · 경력 타임라인 */
@@ -49,16 +47,16 @@ window.ARTCLASS_DATA = {
     { rating: 5, text: '천천히 알려주셔서 따라가기 좋아요. 매주 오전이 기다려지는 즐거운 취미가 생겼습니다.', author: '정○자', program: '시니어반', target: 'senior' },
   ],
 
-  /* 5. 수강생 작품 갤러리 */
+  /* 5. 수강생 작품 갤러리
+     (샘플 작품 이미지: Art Institute of Chicago 오픈액세스 CC0.
+      실제 수강생 작품으로 교체하세요.) */
   gallery: [
-    { id: 'gl-01', title: '나의 첫 수채화', student: '직장인 취미반 · 김○현', image: 'images/gallery/gl-01.webp' },
-    { id: 'gl-02', title: '우리 강아지', student: '초등 미술반 · 박○윤', image: 'images/gallery/gl-02.webp' },
-    { id: 'gl-03', title: '봄 소풍', student: '초등 미술반 · 최○아', image: 'images/gallery/gl-03.webp' },
-    { id: 'gl-04', title: '정물 스케치', student: '시니어반 · 이○옥', image: 'images/gallery/gl-04.webp' },
-    { id: 'gl-05', title: '바다 풍경', student: '직장인 취미반 · 이○수', image: 'images/gallery/gl-05.webp' },
-    { id: 'gl-06', title: '꽃병', student: '시니어반 · 정○자', image: 'images/gallery/gl-06.webp' },
-    { id: 'gl-07', title: '가을 나무', student: '초등 미술반 · 한○준', image: 'images/gallery/gl-07.webp' },
-    { id: 'gl-08', title: '노을', student: '직장인 취미반 · 강○미', image: 'images/gallery/gl-08.webp' },
+    { id: 'gl-01', title: '봄의 꽃', student: '직장인 취미반 · 김○현', image: 'img/gallery/gl-01.jpg' },
+    { id: 'gl-02', title: '과일 정물', student: '직장인 취미반 · 이○수', image: 'img/gallery/gl-02.jpg' },
+    { id: 'gl-03', title: '산수 풍경', student: '시니어반 · 이○옥', image: 'img/gallery/gl-03.jpg' },
+    { id: 'gl-04', title: '꽃병', student: '시니어반 · 정○자', image: 'img/gallery/gl-04.jpg' },
+    { id: 'gl-05', title: '바다 풍경', student: '직장인 취미반 · 강○미', image: 'img/gallery/gl-05.jpg' },
+    { id: 'gl-06', title: '가을 단풍', student: '초등 미술반 · 한○준', image: 'img/gallery/gl-06.jpg' },
   ],
 
   /* 6. 수업 시간표 */

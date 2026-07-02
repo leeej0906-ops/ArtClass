@@ -40,10 +40,9 @@
       var li = document.createElement('li');
       li.className = 'portfolio-item';
 
-      // 영상 항목: iframe 카드로 렌더링 (모달/확대 없음)
+      // 영상 항목: 카드 전체를 iframe 으로 채움 (캡션·모달 없음)
       if (work.video) {
-        var vFigure = document.createElement('figure');
-        vFigure.className = 'portfolio-figure';
+        li.classList.add('portfolio-item--video');
 
         var videoBox = document.createElement('div');
         videoBox.className = 'portfolio-video';
@@ -59,23 +58,9 @@
         );
         iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
         iframe.setAttribute('allowfullscreen', '');
+
         videoBox.appendChild(iframe);
-
-        var vCaption = document.createElement('figcaption');
-        vCaption.className = 'portfolio-caption';
-        var vTitle = document.createElement('h3');
-        vTitle.className = 'portfolio-item-title';
-        vTitle.textContent = work.title;
-        var vTech = document.createElement('p');
-        vTech.className = 'portfolio-item-technique';
-        vTech.textContent = work.technique;
-        var vDesc = document.createElement('p');
-        vDesc.className = 'portfolio-item-desc';
-        vDesc.textContent = work.description;
-        vCaption.append(vTitle, vTech, vDesc);
-
-        vFigure.append(videoBox, vCaption);
-        li.appendChild(vFigure);
+        li.appendChild(videoBox);
         grid.appendChild(li);
         return;
       }
@@ -91,7 +76,7 @@
       var img = document.createElement('img');
       img.className = 'portfolio-image';
       img.src = work.image;
-      img.alt = work.title + ' — ' + work.technique + ' 작품';
+      img.alt = work.title + (work.technique ? ' — ' + work.technique + ' 작품' : ' 작품');
       img.loading = 'lazy';
       withFallback(img, work.title);
 
@@ -101,16 +86,22 @@
       var title = document.createElement('h3');
       title.className = 'portfolio-item-title';
       title.textContent = work.title;
+      caption.appendChild(title);
 
-      var technique = document.createElement('p');
-      technique.className = 'portfolio-item-technique';
-      technique.textContent = work.technique;
+      // 기법 / 설명은 값이 있을 때만 표시
+      if (work.technique) {
+        var technique = document.createElement('p');
+        technique.className = 'portfolio-item-technique';
+        technique.textContent = work.technique;
+        caption.appendChild(technique);
+      }
+      if (work.description) {
+        var desc = document.createElement('p');
+        desc.className = 'portfolio-item-desc';
+        desc.textContent = work.description;
+        caption.appendChild(desc);
+      }
 
-      var desc = document.createElement('p');
-      desc.className = 'portfolio-item-desc';
-      desc.textContent = work.description;
-
-      caption.append(title, technique, desc);
       figure.append(img, caption);
       trigger.appendChild(figure);
       li.appendChild(trigger);

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<html class="light" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>아트 갤러리 아카데미 | ArtClass</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&amp;family=Source+Serif+4:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+        }
+        .gallery-card:hover img {
+            transform: scale(1.05);
+        }
+        .custom-shadow {
+            box-shadow: 0 4px 20px -2px rgba(18, 51, 88, 0.08);
+        }
+        body {
+            background-color: #FDFDFB; /* canvas-white */
+            color: #1a1c1e; /* on-surface */
+        }
+        .smooth-transition {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#ffffff",
+                        "on-surface-variant": "#43474e",
+                        "slate-gray": "#64748B",
+                        "error-container": "#ffdad6",
+                        "tertiary": "#442e00",
+                        "error": "#ba1a1a",
+                        "surface-bright": "#faf9fc",
+                        "canvas-white": "#FDFDFB",
+                        "tertiary-container": "#5f4407",
+                        "surface-container": "#eeedf1",
+                        "primary": "#123358",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#5d4205",
+                        "tertiary-fixed": "#ffdea7",
+                        "outline-variant": "#c3c6cf",
+                        "on-secondary-container": "#742401",
+                        "background": "#faf9fc",
+                        "warm-taupe": "#F5F2EE",
+                        "on-surface": "#1a1c1e",
+                        "on-tertiary-container": "#d9b26d",
+                        "surface-dim": "#dad9dd",
+                        "primary-container": "#2c4a70",
+                        "on-tertiary-fixed": "#271900",
+                        "secondary": "#9e421d",
+                        "on-primary-fixed": "#001c39",
+                        "surface-container-highest": "#e3e2e6",
+                        "surface-tint": "#436087",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#f4f3f7",
+                        "primary-fixed": "#d4e3ff",
+                        "secondary-fixed": "#ffdbcf",
+                        "ink-black": "#1A1A1A",
+                        "on-background": "#1a1c1e",
+                        "on-primary-fixed-variant": "#2a486e",
+                        "secondary-fixed-dim": "#ffb59b",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#e8c17a",
+                        "surface-variant": "#e3e2e6",
+                        "primary-fixed-dim": "#abc8f5",
+                        "surface-container-high": "#e9e8eb",
+                        "inverse-primary": "#abc8f5",
+                        "on-error-container": "#93000a",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#f1f0f4",
+                        "on-primary-container": "#9cbae6",
+                        "outline": "#74777f",
+                        "surface": "#faf9fc",
+                        "secondary-container": "#ff8c61",
+                        "on-secondary-fixed": "#380d00",
+                        "inverse-surface": "#2f3033",
+                        "on-secondary-fixed-variant": "#7e2b06"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-mobile": "20px",
+                        "gutter": "24px",
+                        "section-gap": "120px",
+                        "margin-desktop": "40px",
+                        "stack-gap": "16px",
+                        "container-max": "1200px"
+                    },
+                    "fontFamily": {
+                        "headline-md-mobile": ["\"Source Serif 4\""],
+                        "title-lg": ["Noto Sans"],
+                        "body-lg": ["Noto Sans"],
+                        "headline-md": ["\"Source Serif 4\""],
+                        "display-lg-mobile": ["\"Source Serif 4\""],
+                        "body-md": ["Noto Sans"],
+                        "label-md": ["Noto Sans"],
+                        "display-lg": ["\"Source Serif 4\""]
+                    },
+                    "fontSize": {
+                        "headline-md-mobile": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "title-lg": ["22px", {"lineHeight": "1.4", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.7", "fontWeight": "400"}],
+                        "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "display-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="antialiased overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="bg-canvas-white dark:bg-ink-black border-b border-warm-taupe/30 docked full-width top-0 sticky z-50 flat no shadows">
+<div class="flex justify-between items-center px-margin-desktop max-w-container-max mx-auto h-20">
+<div class="flex items-center gap-4">
+<img alt="ArtClass Logo" class="h-12 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuASYs_Gdq5nMh-LNBAN8NMCRpfOLa3k0ve40JwVaoqqXvo7EpPGIIk9_4S20qp4GvYuHrDRpZJFC44A7_79rSHibBuNwHicrVgj9ZHJHg9EKRwDi1qLgrjN0n3qDOkE_egeQcmM73V9uHiYeX42axPtLOFFBhG4Lbp-TDS0S2YM-fvcgmklRinx6g8fB8wDJXeMk29lba8W_u_hCf8skQbpTMbP9-aNmcFogGthKot9l9tkzyXxUF66"/>
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">아트 갤러리 아카데미</span>
+</div>
+<nav class="hidden md:flex items-center space-x-8">
+<a class="font-title-lg text-title-lg transition-colors hover:text-primary dark:hover:text-primary-fixed text-primary dark:text-primary-fixed border-b-2 border-primary dark:border-primary-fixed pb-1" href="#">강사소개</a>
+<a class="font-title-lg text-title-lg transition-colors hover:text-primary dark:hover:text-primary-fixed text-on-surface-variant dark:text-surface-variant" href="#">프로그램</a>
+<a class="font-title-lg text-title-lg transition-colors hover:text-primary dark:hover:text-primary-fixed text-on-surface-variant dark:text-surface-variant" href="#">수강후기</a>
+<a class="font-title-lg text-title-lg transition-colors hover:text-primary dark:hover:text-primary-fixed text-on-surface-variant dark:text-surface-variant" href="#">오시는길</a>
+</nav>
+<button class="bg-primary text-on-primary px-6 py-3 rounded-full font-label-md text-label-md scale-95 transition-transform duration-200 hover:scale-100 active:scale-95">
+                무료 체험 신청
+            </button>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative h-[80vh] flex items-center overflow-hidden bg-warm-taupe">
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 bg-gradient-to-r from-canvas-white/90 to-transparent z-10"></div>
+<img class="w-full h-full object-cover" data-alt="A grand, light-filled art studio with high ceilings and large windows. Masterful oil paintings are displayed on professional easels. The atmosphere is sophisticated and inspiring, with soft natural light streaming across wooden floors and artist tools neatly arranged. Elegant light mode aesthetic with deep blue and warm neutral tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbaiX5ONWl-haI6gPEIMNl4o97ijc9vyf6E2m2HcNvOj5g079_q-RLhcal6V4PQhUa8ejOE6n17djvvTBN5tNHw2AFzrx0FbWj2VvrO6m1TC5z3Af12r6IDapsQQICy7eyRdlcK3xD8G8nAe5tx-gnfil9NUexm9nPcKGvUc6df0_mPFxe3jq062Yj95iQxYrht_PPLwG71KTg2X_CJ7hETsFy61DviwNNJogwd83KALpaSEqQoCcH"/>
+</div>
+<div class="relative z-20 px-margin-desktop max-w-container-max mx-auto w-full">
+<div class="max-w-2xl">
+<h1 class="font-display-lg text-display-lg text-primary mb-6">
+                        전문가와 함께하는<br/>예술의 시작
+                    </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10 leading-relaxed">
+                        아트 갤러리 아카데미는 단순한 기술 전수를 넘어,<br/>
+                        당신의 내면의 감각을 깨우는 프리미엄 예술 교육 공간입니다.<br/>
+                        현직 작가의 1:1 큐레이션으로 특별한 작품을 완성해보세요.
+                    </p>
+<div class="flex gap-4">
+<button class="bg-secondary text-on-secondary px-8 py-4 rounded-full font-label-md text-label-md smooth-transition hover:shadow-lg hover:-translate-y-1">
+                            방문 상담 신청하기
+                        </button>
+<button class="border border-primary text-primary px-8 py-4 rounded-full font-label-md text-label-md smooth-transition hover:bg-primary hover:text-on-primary">
+                            커리큘럼 보기
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Portfolio Bento Grid Section -->
+<section class="py-section-gap px-margin-desktop max-w-container-max mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-headline-md text-headline-md text-primary mb-4">강사진 대표 작품</h2>
+<div class="w-20 h-1 bg-secondary mx-auto"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Large Featured Card -->
+<div class="md:col-span-8 group relative overflow-hidden rounded-xl custom-shadow">
+<div class="aspect-video overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A sophisticated abstract oil painting featuring deep Prussian blue and metallic gold textures. The brushstrokes are bold and expressive, creating a sense of movement and depth. Professional gallery lighting emphasizes the texture of the canvas. Part of a premium art academy collection, reflecting artistic excellence and trust." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkIdVBdI7-3VcQFnKDNvEzH7M-dgvPWbul7xgYUvrvlg-k9cA0dlK5eDAQ3e2-WZOyptnCNpXro61ELW0Ca3nqMre044CO_kfBGw84BFvZDSGAIlwUeUif_YA1KWoAlmkc4WzmFm6NRLsBdCA8jAZzon0gF2WgjQ35gAIz5wxCAppGLFAgINRlLpzQQrSpLrG6Bepuj0b2UHDhnrL9qGc3FMaR7WXzqVZVv_ijo0iM9_OJwGpWq8sT"/>
+</div>
+<div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-primary/80 to-transparent text-on-primary">
+<span class="font-label-md text-label-md opacity-80 mb-2 block">Oil on Canvas</span>
+<h3 class="font-title-lg text-title-lg">시간의 흐름, 2024</h3>
+</div>
+</div>
+<!-- Vertical Card -->
+<div class="md:col-span-4 group relative overflow-hidden rounded-xl custom-shadow">
+<div class="h-full overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A delicate watercolor portrait with ethereal lighting and soft pastel tones. The artist's mastery of wet-on-wet technique is evident in the fluid transitions. A serene and artistic mood suitable for a premium gallery-style art school website. The lighting is soft and bright, emphasizing elegance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQa1Xhtw-mN6wgh9jow2Wa7ls9SXyNGfEJzuTvKS4n_R0mXsTNT9MCxziAZJMOA_DIsCfGGIA-GGpMLN-Pb7HMdpREJiw_jNwGhKOvgsIgPXka8HOeNGegpJXvlGm9ogFIEsWkSZcPSNwygmFBTuSWDZUyvIQSYBDtikZRWTX1NcEhC7zKeVItJHX7X5zqLeEdRlEQtLwbwZ6Ul8kocaYxpJs-4NHmYAVSXmpxMjcM0IQR4GnCx6rU"/>
+</div>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-8">
+<div class="text-on-primary">
+<span class="font-label-md text-label-md mb-2 block">Watercolor</span>
+<h3 class="font-title-lg text-title-lg">오후의 시선</h3>
+</div>
+</div>
+</div>
+<!-- Small Grid Items -->
+<div class="md:col-span-4 group relative overflow-hidden rounded-xl custom-shadow">
+<div class="aspect-square overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A modern mixed-media piece incorporating charcoal and gold leaf on textured paper. Minimalist aesthetic with a focus on line and form. Highly professional and sophisticated artistic style. Part of a curated selection for a high-end art academy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBiH5r8oMiayqS1Yul9wSBpXsiffHq4EtaktWNTY5TVRPreWntLXraptKy8y3raMdj609ADDShcQo9o_oiaFKa3BAcOxnXzG_43I-LJnMGr4TJ-YDaBpERT04XGKifWVNReiE1jihfUEcletY9aBftBZUMv1Ierqg9PNseWy5YkYytBuYPpvrm7vQZtlL8wzxlIjUtGdxGFfKhccpu-FpTFosd3M-NrMj784-aJwu02lFxSl8Wex4Em"/>
+</div>
+<div class="p-6 bg-white">
+<span class="font-label-md text-label-md text-secondary mb-1 block">Charcoal &amp; Gold</span>
+<h3 class="font-title-lg text-title-lg text-primary">공간의 재구성</h3>
+</div>
+</div>
+<div class="md:col-span-4 group relative overflow-hidden rounded-xl custom-shadow">
+<div class="aspect-square overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A vibrant acrylic landscape painting with expressive impasto texture. The colors are rich and harmonious, featuring warm ochre and deep navy blue. The mood is energetic yet refined, showcasing advanced painting techniques taught at the academy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBm7V9nszgR7Rnn-08o7OIiF9ukKXAAof2iEjXIulOQkWQQJxfVPSixLq7PfUoOcPuoXSa9oy7VqzGarC9c7McCBw5vA9vCn4Wo76J0JGT9JAn5Toc-kIogAXcvXq4tSPnduujwX9uME_JGOgqINsnYLeD4jp6XYTJO1LV4qb7IpFqV5ASAq93xgSdAKUGcbnqabFbVKLcKJsdvBzF7fSvxcLFiQCQK8FjbYOFEBZkg57RYXKmwqX-c"/>
+</div>
+<div class="p-6 bg-white">
+<span class="font-label-md text-label-md text-secondary mb-1 block">Acrylic</span>
+<h3 class="font-title-lg text-title-lg text-primary">여름의 기억</h3>
+</div>
+</div>
+<div class="md:col-span-4 group relative overflow-hidden rounded-xl custom-shadow">
+<div class="aspect-square overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="An elegant classical still life painting in the style of Dutch masters, but with a contemporary minimalist twist. Dramatic chiaroscuro lighting on a simple subject. Demonstrates the academy's foundation in classical techniques combined with modern sensibility." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjqLCcK1Nac0sm2xdj6xTwJ6TdWJznoR53KkGVL-H4-BZxSo19UvTaVhUCreQCqN-oh8kodghMnoycglr2wGop2k7DSIeElFRzDSLoCSqr9541MR-ec8FHGHvxOnQ9bafAAe-HWHt3CyLMsh91XkpyYTFbU7HnMuXHbKWPzL2z8kkeVAIZQG9ptuDzUSJKNnQkeccMiC6Mn--_Glo8D8kCNSGp-8whh5dKrUzvARps-V-6XFvkS1np"/>
+</div>
+<div class="p-6 bg-white">
+<span class="font-label-md text-label-md text-secondary mb-1 block">Classic Oil</span>
+<h3 class="font-title-lg text-title-lg text-primary">정물의 재해석</h3>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="bg-primary text-on-primary py-24">
+<div class="px-margin-desktop max-w-container-max mx-auto text-center">
+<h2 class="font-display-lg text-display-lg mb-8">당신만의 첫 작품을 시작하세요</h2>
+<p class="font-body-lg text-body-lg opacity-80 mb-12 max-w-xl mx-auto">
+                    예술은 거창한 것이 아닙니다. 전문가의 세심한 가이드와 함께라면<br/>
+                    누구나 자신만의 색깔을 담은 작품을 완성할 수 있습니다.
+                </p>
+<div class="bg-canvas-white/10 p-1 rounded-full inline-flex items-center gap-2 pr-6 border border-on-primary/20 backdrop-blur-sm">
+<div class="flex -space-x-4 pl-4 py-2">
+<img class="w-12 h-12 rounded-full border-2 border-primary object-cover" data-alt="Professional artist portrait, middle-aged male, smiling warmly, holding a paintbrush. Professional studio lighting, blurred background of a gallery. Reflecting experience and approachability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCp9cErfE0xh5QnlF_843cwTdRIjINgNiieRGdon3vcGAvcqW4jL0_GCepJFqYs6ZJGIVm9PsGD_JL5dMUjBAgfv8ZBvCtMr0hHS4SEznC7JKPwIcLQfwG3krSTfph7htCJCOWA7xeU0iowz0DkmpGrdZ_serVplS7T1iLMyT5tMJKaiu-yXSKpxHiZvh09ZrsX8ouBcZUj1SPPzH_H85mIZA1s63rZIlVDmgrcrw3Rw13CvZRV9-Ux"/>
+<img class="w-12 h-12 rounded-full border-2 border-primary object-cover" data-alt="Professional artist portrait, young female, focused look, artistic attire. Professional studio lighting. Reflecting creativity and passion." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyYXtgH8vyHOoqEJulYU_mENH-I81ADXpyBBA8iOdWtq-yVJVTJ5Kc06WSrZxgK2a0fgp6BEo1P-1SW_gq3QcT8AdRq5q0Vncn3n3Me1xDiLKW5DfSad-vCWCW97SWt_5zO5UWNSJHC3p6yENJRWOv1Tg684ECQt1UjrYtBW4d3w0WUaWX9Zq-J37-MAVdKM38RmCVt6_5Mb60jWjr2KSsszhEcg2yPiMz9OPP2K9DVnaKqFUFxpFT"/>
+<img class="w-12 h-12 rounded-full border-2 border-primary object-cover" data-alt="Professional artist portrait, senior male artist, expert look, wisdom and mastery. Professional studio lighting. Reflecting deep trust and heritage." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJBlSaUa3blehKru1q8qlPmq9dJNelXCDzI-udZ-D2MvBjOb_86uAI6E9pZ2716yWfQbMOwhpViLQovSKpkg3EUnN8mb__Y6S9X8khLkRO_Bwyv9tUOoUojdq6UhnKGIKQSYCWelwFOs43RRGJGZMBwoPz2P0yBYOrrmnA2FO7WbIOiPUWAoR3PdfYLVT304gwC0_mYvOFz9hoNh6bJkPolG3_Vtt1WiEuHnyxBLrmN2F1T_Peudyf"/>
+</div>
+<span class="font-label-md text-label-md">현재 12명의 작가가 당신을 기다립니다</span>
+<button class="bg-secondary text-on-secondary px-8 py-3 rounded-full font-label-md text-label-md smooth-transition hover:bg-on-secondary-container">
+                        지금 바로 상담 예약
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container dark:bg-surface-container-low border-t border-warm-taupe w-full py-section-gap px-margin-desktop max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="flex flex-col gap-4">
+<div class="font-headline-md-mobile text-headline-md-mobile text-primary dark:text-primary-fixed">아트 갤러리 아카데미</div>
+<p class="font-body-md text-body-md text-on-surface-variant">서울특별시 강남구 예술로 123 갤러리빌딩 4층</p>
+<p class="font-body-md text-body-md text-on-surface-variant">T. 02-123-4567 | E. info@artclass.com</p>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-label-md text-label-md text-primary">Quick Links</h4>
+<div class="flex flex-col gap-2">
+<a class="font-body-md text-body-md text-on-surface-variant hover:underline hover:text-primary transition-opacity" href="#">개인정보처리방침</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:underline hover:text-primary transition-opacity" href="#">이용약관</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:underline hover:text-primary transition-opacity" href="#">사업자정보확인</a>
+</div>
+</div>
+<div class="flex flex-col justify-between">
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-primary text-2xl cursor-pointer hover:opacity-70 transition-opacity">language</span>
+<span class="material-symbols-outlined text-primary text-2xl cursor-pointer hover:opacity-70 transition-opacity">share</span>
+</div>
+<div class="mt-8 md:mt-0 font-body-md text-body-md text-on-surface-variant opacity-80">
+                © 2024 Art Gallery Academy. All rights reserved.
+            </div>
+</div>
+</footer>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-4 py-3 md:hidden bg-surface-container-highest dark:bg-surface-container-lowest shadow-md rounded-t-xl">
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:bg-warm-taupe transition-transform scale-110">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="font-label-md text-label-md">상담신청</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-secondary dark:bg-secondary-fixed text-on-secondary dark:text-on-secondary-fixed rounded-full px-4 py-2 transition-transform scale-110">
+<span class="material-symbols-outlined">call</span>
+<span class="font-label-md text-label-md">전화문의</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:bg-warm-taupe transition-transform scale-110">
+<span class="material-symbols-outlined">chat</span>
+<span class="font-label-md text-label-md">카톡상담</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:bg-warm-taupe transition-transform scale-110">
+<span class="material-symbols-outlined">location_on</span>
+<span class="font-label-md text-label-md">위치안내</span>
+</div>
+</nav>
+<script>
+        // Simple scroll interaction for header
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-md');
+                header.classList.remove('flat');
+            } else {
+                header.classList.remove('shadow-md');
+                header.classList.add('flat');
+            }
+        });
+
+        // Hover animation logic for mobile touch
+        document.querySelectorAll('.gallery-card, .group').forEach(el => {
+            el.addEventListener('touchstart', () => {}, {passive: true});
+        });
+    </script>
+</body></html>

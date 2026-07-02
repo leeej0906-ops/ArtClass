@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+
+<html class="light" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&amp;family=Source+Serif+4:ital,wght@0,600;0,700;1,600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#ffffff",
+                        "on-surface-variant": "#43474e",
+                        "slate-gray": "#64748B",
+                        "error-container": "#ffdad6",
+                        "tertiary": "#442e00",
+                        "error": "#ba1a1a",
+                        "surface-bright": "#faf9fc",
+                        "canvas-white": "#FDFDFB",
+                        "tertiary-container": "#5f4407",
+                        "surface-container": "#eeedf1",
+                        "primary": "#123358",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#5d4205",
+                        "tertiary-fixed": "#ffdea7",
+                        "outline-variant": "#c3c6cf",
+                        "on-secondary-container": "#742401",
+                        "background": "#faf9fc",
+                        "warm-taupe": "#F5F2EE",
+                        "on-surface": "#1a1c1e",
+                        "on-tertiary-container": "#d9b26d",
+                        "surface-dim": "#dad9dd",
+                        "primary-container": "#2c4a70",
+                        "on-tertiary-fixed": "#271900",
+                        "secondary": "#9e421d",
+                        "on-primary-fixed": "#001c39",
+                        "surface-container-highest": "#e3e2e6",
+                        "surface-tint": "#436087",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#f1f0f4",
+                        "on-primary-container": "#9cbae6",
+                        "outline": "#74777f",
+                        "surface": "#faf9fc",
+                        "secondary-container": "#ff8c61",
+                        "on-secondary-fixed": "#380d00",
+                        "inverse-surface": "#2f3033",
+                        "on-secondary-fixed-variant": "#7e2b06"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-mobile": "20px",
+                        "gutter": "24px",
+                        "section-gap": "120px",
+                        "margin-desktop": "40px",
+                        "stack-gap": "16px",
+                        "container-max": "1200px"
+                    },
+                    "fontFamily": {
+                        "headline-md-mobile": ["\"Source Serif 4\""],
+                        "title-lg": ["Noto Sans"],
+                        "body-lg": ["Noto Sans"],
+                        "headline-md": ["\"Source Serif 4\""],
+                        "display-lg-mobile": ["\"Source Serif 4\""],
+                        "body-md": ["Noto Sans"],
+                        "label-md": ["Noto Sans"],
+                        "display-lg": ["\"Source Serif 4\""]
+                    },
+                    "fontSize": {
+                        "headline-md-mobile": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "title-lg": ["22px", {"lineHeight": "1.4", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.7", "fontWeight": "400"}],
+                        "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "display-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .canvas-bg { background-color: #FDFDFB; }
+        .gallery-hover img { transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+        .gallery-hover:hover img { transform: scale(1.05); }
+    </style>
+</head>
+<body class="bg-canvas-white text-on-surface">
+<!-- TopNavBar -->
+<nav class="docked full-width top-0 sticky z-50 bg-canvas-white border-b border-warm-taupe/30 h-20">
+<div class="flex justify-between items-center px-margin-desktop max-w-container-max mx-auto h-full">
+<div class="font-headline-md text-headline-md font-bold text-primary">아트 갤러리 아카데미</div>
+<div class="hidden md:flex space-x-10 items-center">
+<a class="font-title-lg text-title-lg text-primary border-b-2 border-primary pb-1 transition-colors" href="#">강사소개</a>
+<a class="font-title-lg text-title-lg text-on-surface-variant hover:text-primary transition-colors" href="#">프로그램</a>
+<a class="font-title-lg text-title-lg text-on-surface-variant hover:text-primary transition-colors" href="#">수강후기</a>
+<a class="font-title-lg text-title-lg text-on-surface-variant hover:text-primary transition-colors" href="#">오시는길</a>
+</div>
+<button class="bg-primary text-on-primary px-6 py-3 rounded-full font-label-md text-label-md scale-95 transition-transform duration-200 hover:scale-100">
+                무료 체험 신청
+            </button>
+</div>
+</nav>
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<!-- Hero Section: Instructor Identity -->
+<section class="py-section-gap grid grid-cols-1 md:grid-cols-2 gap-gutter items-center">
+<div class="order-2 md:order-1">
+<span class="text-secondary font-label-md text-label-md mb-4 block">PRINCIPAL INSTRUCTOR</span>
+<h1 class="font-display-lg text-display-lg mb-6 leading-tight">정통 유화의 깊이를 가르치는,<br/><span class="text-primary italic">김세영 원장</span></h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-8 max-w-lg">
+                    "예술은 테크닉을 넘어 세상을 바라보는 고유한 시선을 길러내는 과정입니다. 학부모님의 마음으로, 아이들이 창의적인 거장으로 성장할 수 있는 탄탄한 토대를 만듭니다."
+                </p>
+<div class="flex gap-4">
+<div class="bg-warm-taupe p-6 rounded-xl border border-warm-taupe">
+<div class="text-primary font-bold text-title-lg mb-1">15+</div>
+<div class="text-on-surface-variant font-label-md text-label-md">교육 경력</div>
+</div>
+<div class="bg-warm-taupe p-6 rounded-xl border border-warm-taupe">
+<div class="text-primary font-bold text-title-lg mb-1">30+</div>
+<div class="text-on-surface-variant font-label-md text-label-md">국제 전시</div>
+</div>
+</div>
+</div>
+<div class="order-1 md:order-2 relative aspect-[4/5] rounded-xl overflow-hidden group">
+<img class="w-full h-full object-cover" data-alt="A professional and elegant portrait of a female art instructor in her early 40s, standing in a sunlit, minimalist art studio. She is dressed in a sophisticated dark navy blouse, holding a palette and brush with a gentle yet confident expression. The background features blurred oil paintings on easels, reflecting a refined and academic atmosphere with soft natural lighting and a high-key, clean aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDujFsQhcG5KZqgmWaie2hXUsxKMmqCVqNvFPS0F1QUqKY5iX1__IC3U2PfuG2kiY9JIiRMnHNCr7g2u6h2ZwBksLsQmFcD6ArdJnsYuJHDIQMs8eMezFLCFQHecsVcXfGJLPbQfAJrixI-07_yeaRiFR0Z5PQMHTtJ0LO8n1mCGQeJ8fPQzebpown_r45WCmIw2c_Cuf2baHlXHSKUoQcGbb5_hKGSmr9BQjh6sQ9ulubRQzssHqIJ"/>
+<div class="absolute inset-0 border-[12px] border-canvas-white/20 m-6 pointer-events-none"></div>
+</div>
+</section>
+<!-- Instructor Philosophy Section -->
+<section class="py-section-gap border-y border-warm-taupe/50">
+<div class="max-w-3xl mx-auto text-center">
+<h2 class="font-headline-md text-headline-md mb-12">강사 철학 : <span class="italic text-secondary">본질에 집중하는 교육</span></h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-4xl text-primary mb-4">draw</span>
+<h3 class="font-title-lg text-title-lg mb-2">기초의 견고함</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">화려한 표현 이전에 탄탄한 데생과 명암 이해를 최우선으로 교육합니다.</p>
+</div>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-4xl text-primary mb-4">auto_awesome</span>
+<h3 class="font-title-lg text-title-lg mb-2">개성의 존중</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">모든 학생이 가진 고유의 색채를 발견하고 이를 예술적 언어로 발전시킵니다.</p>
+</div>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-4xl text-primary mb-4">history_edu</span>
+<h3 class="font-title-lg text-title-lg mb-2">인문학적 통찰</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">그림의 기술을 넘어 미술사를 통해 시대의 정신을 함께 읽는 법을 가르칩니다.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Portfolio Gallery: Bento Grid -->
+<section class="py-section-gap">
+<div class="flex justify-between items-end mb-12">
+<div>
+<span class="text-secondary font-label-md text-label-md mb-2 block">MASTERPIECES</span>
+<h2 class="font-headline-md text-headline-md">대표 작품 갤러리</h2>
+</div>
+<button class="text-primary font-label-md text-label-md flex items-center gap-2 hover:underline">
+                    전체 작품 보기 <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter h-[800px]">
+<div class="md:col-span-8 relative overflow-hidden rounded-xl gallery-hover group">
+<img class="w-full h-full object-cover" data-alt="A large, detailed oil painting showing a serene morning landscape with soft fog over a calm lake. The style is classical realism with delicate brushwork, emphasizing the subtle play of light and shadow on the water. The color palette is composed of muted blues, soft greys, and warm golden highlights from the rising sun. High-end gallery aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRTwnHxFHf-1RJz_LaeKeIp4wu-9P76vlFfpV5iIfa-259_VGpFY9ocMBrZ22pR3TqhxN_OA67NAMoYTLGim7k7pQHQwdub-iYxH-ez7Okz4dk1awPQ61TJkNEq2nAPEhIkhmH8wUqNxYg2W6u3lO6PFZ_koZMS4VURiQURs-meENG3HxbN3mMsoNgoGhOa01DSrtE0e1UN7YeY50rmBtUjQtZZyAa47H4NXwqD25-Q5tWQBEp7xZe"/>
+<div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/60 to-transparent text-white opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="text-label-md font-label-md opacity-80 uppercase tracking-widest">Oil on Canvas</span>
+<h3 class="text-title-lg font-title-lg mt-2">고요한 아침의 선율</h3>
+</div>
+</div>
+<div class="md:col-span-4 grid grid-rows-2 gap-gutter">
+<div class="relative overflow-hidden rounded-xl gallery-hover group">
+<img class="w-full h-full object-cover" data-alt="A sophisticated still life oil painting of vintage books and a porcelain vase with a single wilted rose. The lighting is dramatic, reminiscent of Caravaggio's tenebrism, with deep shadows and sharp highlights. The textures of the aged paper and the smooth glaze of the porcelain are captured with hyper-realistic detail. Deep browns, creams, and dark reds dominate the palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCygEAE7aUEVPhQ6P2fj3l0q7hJ09D1JYwRqPdBLqdFuSXsfoZ1sZuYy_iRVa00ykX-7LI47h8ZzlII2Fip0AkN3Vvca2Y97UwjSZsKA36Atb-yCcByXUUAxjNFRlU-ctrGP004C1GtJinCUd2WZZwl2S8lrlkIojNsdTLWCQLL4t7zjw2h4cRFTeFjZZNzKbwEqOvi82PPSrXilDe27Z0mM2MSWYZ2M73j9Si10TTDoYrWECgOk_qU"/>
+<div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="text-white border border-white/50 px-4 py-2 font-label-md">상세보기</span>
+</div>
+</div>
+<div class="relative overflow-hidden rounded-xl gallery-hover group">
+<img class="w-full h-full object-cover" data-alt="An impressionistic portrait of a young child looking out a window, capturing the pure curiosity and wonder in the eyes. The brushstrokes are bold and expressive, using a palette of warm ochres, soft pinks, and vibrant blues. The light coming through the window creates a halo effect around the subject, evoking a sense of innocence and hope." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDe735lh5tQs775KEuqtA8yWLHryCX66ynnZjZiAtQbG4XuELTM1oHvSZdRvOfdZ0FECtRsxFFRgutGtbvE5Jxf-9PusJFmj3EnH_wswgoGQnJb5TGU0pwr8etQWoKTEEwh0OuBMRmIEBnnmKludpbWHQlnxxVJ9irWA3K96PAaW3r0_-UpbnWHbnIzFFCgiAzBkMpusQZw8JZE82zcY7_6eg4arSqT1_h7uI4qjLhV44LZIGd3nAD3"/>
+<div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="text-white border border-white/50 px-4 py-2 font-label-md">상세보기</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Experience Timeline -->
+<section class="py-section-gap">
+<div class="max-w-4xl mx-auto">
+<div class="text-center mb-16">
+<span class="text-secondary font-label-md text-label-md mb-2 block">RECOGNITION</span>
+<h2 class="font-headline-md text-headline-md">수상 경력 및 주요 이력</h2>
+</div>
+<div class="relative border-l-2 border-primary/20 ml-4 md:ml-0 md:left-1/2">
+<!-- Timeline Item 1 -->
+<div class="mb-12 relative">
+<div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-primary ring-4 ring-canvas-white"></div>
+<div class="md:w-1/2 md:pr-12 md:text-right md:-ml-[50%]">
+<span class="font-title-lg text-title-lg text-primary">2023</span>
+<h4 class="font-bold text-lg mt-1">제28회 대한민국 미술대전 대상 수상</h4>
+<p class="text-on-surface-variant font-body-md text-body-md mt-2">서양화 부문 최우수 작가 선정, 국립현대미술관 전시</p>
+</div>
+</div>
+<!-- Timeline Item 2 -->
+<div class="mb-12 relative">
+<div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-primary ring-4 ring-canvas-white"></div>
+<div class="md:w-1/2 md:pl-12 ml-6 md:ml-[50%]">
+<span class="font-title-lg text-title-lg text-primary">2019 - 2021</span>
+<h4 class="font-bold text-lg mt-1">프랑스 파리 'Cité des Arts' 입주 작가</h4>
+<p class="text-on-surface-variant font-body-md text-body-md mt-2">유럽 정통 서양화 기법 연구 및 현지 갤러리 3회 개인전</p>
+</div>
+</div>
+<!-- Timeline Item 3 -->
+<div class="mb-12 relative">
+<div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-primary ring-4 ring-canvas-white"></div>
+<div class="md:w-1/2 md:pr-12 md:text-right md:-ml-[50%]">
+<span class="font-title-lg text-title-lg text-primary">2015</span>
+<h4 class="font-bold text-lg mt-1">뉴욕 아트 엑스포 '올해의 작가상'</h4>
+<p class="text-on-surface-variant font-body-md text-body-md mt-2">현대적 사실주의의 새로운 지평을 열었다는 평가와 함께 수상</p>
+</div>
+</div>
+<!-- Timeline Item 4 -->
+<div class="relative">
+<div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-primary ring-4 ring-canvas-white"></div>
+<div class="md:w-1/2 md:pl-12 ml-6 md:ml-[50%]">
+<span class="font-title-lg text-title-lg text-primary">2010</span>
+<h4 class="font-bold text-lg mt-1">서울대학교 미술대학원 서양화과 석사 졸업</h4>
+<p class="text-on-surface-variant font-body-md text-body-md mt-2">아카데믹한 회화 기법과 현대 미술 이론의 통합 연구</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section for Parents -->
+<section class="mb-section-gap bg-primary rounded-3xl p-12 md:p-20 text-center relative overflow-hidden">
+<div class="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -mr-32 -mt-32"></div>
+<div class="absolute bottom-0 left-0 w-96 h-96 bg-secondary/10 rounded-full -ml-48 -mb-48"></div>
+<div class="relative z-10">
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-primary mb-6">자녀의 첫 예술적 동반자가 되겠습니다.</h2>
+<p class="text-on-primary/80 font-body-lg text-body-lg mb-10 max-w-2xl mx-auto">
+                    단순히 그리는 법을 배우는 것이 아니라, 세상을 아름답게 관찰하는 법을 배웁니다. 김세영 원장과 직접 상담하고 아이의 가능성을 확인해보세요.
+                </p>
+<div class="flex flex-col md:flex-row gap-4 justify-center">
+<button class="bg-secondary text-on-secondary px-10 py-5 rounded-full font-title-lg text-title-lg hover:scale-105 transition-transform">
+                        1:1 방문 상담 신청하기
+                    </button>
+<button class="bg-white/10 text-on-primary border border-white/20 px-10 py-5 rounded-full font-title-lg text-title-lg hover:bg-white hover:text-primary transition-all">
+                        카카오톡 문의
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container border-t border-warm-taupe">
+<div class="w-full py-section-gap px-margin-desktop max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="space-y-6">
+<div class="font-headline-md-mobile text-headline-md-mobile text-primary font-bold">아트 갤러리 아카데미</div>
+<p class="text-on-surface-variant font-body-md text-body-md">
+                    전문가들이 모여 예술의 본질을 가르치는 공간,<br/>우리는 아이들의 미래를 캔버스에 그립니다.
+                </p>
+</div>
+<div class="space-y-4">
+<h5 class="font-bold text-primary">퀵 링크</h5>
+<ul class="space-y-2">
+<li><a class="text-on-surface-variant hover:text-primary hover:underline transition-colors" href="#">강사 소개</a></li>
+<li><a class="text-on-surface-variant hover:text-primary hover:underline transition-colors" href="#">수강료 안내</a></li>
+<li><a class="text-on-surface-variant hover:text-primary hover:underline transition-colors" href="#">갤러리</a></li>
+<li><a class="text-on-surface-variant hover:text-primary hover:underline transition-colors" href="#">커뮤니티</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h5 class="font-bold text-primary">고객 지원</h5>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined">call</span>
+<span>02-123-4567</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined">location_on</span>
+<span>서울시 강남구 예술로 123 갤러리 빌딩 4층</span>
+</div>
+<div class="pt-6 border-t border-warm-taupe/50 mt-6">
+<p class="text-label-md font-label-md text-on-surface-variant/60">© 2024 Art Gallery Academy. All rights reserved.</p>
+</div>
+</div>
+</div>
+</footer>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-4 py-3 md:hidden bg-surface-container-highest shadow-md rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="font-label-md text-label-md">상담신청</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">call</span>
+<span class="font-label-md text-label-md">전화문의</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">chat</span>
+<span class="font-label-md text-label-md">카톡상담</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">location_on</span>
+<span class="font-label-md text-label-md">위치안내</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction: Smooth scroll and reveal effects
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Sticky nav transition
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-sm', 'bg-white/95', 'backdrop-blur-sm');
+            } else {
+                nav.classList.remove('shadow-sm', 'bg-white/95', 'backdrop-blur-sm');
+            }
+        });
+    </script>
+</body></html>

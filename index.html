@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="미술 강사의 전문성과 학원 프로그램을 체계적으로 소개하고 수강 상담까지 연결하는 미술학원 홍보 웹앱, ArtClass" />
+  <title>ArtClass | 미술학원 홍보 웹앱</title>
+
+  <!-- 웹폰트: Inter (Airbnb Cereal VF 대체) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- 스타일 -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+
+<body>
+
+  <!-- ============================================================
+       [HEADER] 전역 헤더 / 네비게이션
+       ============================================================ -->
+  <header id="site-header" class="site-header">
+    <div class="header-inner">
+      <!-- 로고 -->
+      <a href="#hero" id="site-logo" class="site-logo">ArtClass</a>
+
+      <!-- 데스크톱 네비게이션 -->
+      <nav id="global-nav" class="global-nav" aria-label="주요 메뉴">
+        <ul class="nav-list">
+          <li><a href="#instructor-portfolio">강사 포트폴리오</a></li>
+          <li><a href="#awards-timeline">수상실적</a></li>
+          <li><a href="#programs">프로그램 안내</a></li>
+          <li><a href="#reviews">수강 후기</a></li>
+          <li><a href="#student-gallery">작품 갤러리</a></li>
+          <li><a href="#location-schedule">오시는 길 · 시간표</a></li>
+          <li><a href="#contact">상담 신청</a></li>
+        </ul>
+      </nav>
+
+      <!-- 모바일 메뉴 토글 버튼 -->
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-controls="global-nav" aria-expanded="false">
+        <span class="sr-only">메뉴 열기</span>
+        <span class="nav-toggle-icon" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       [MAIN] 원페이지 본문
+       ============================================================ -->
+  <main id="main-content">
+
+    <!-- ------------------------------------------------------------
+         [SECTION: HERO] 첫 화면 / 핵심 메시지 + CTA
+         ------------------------------------------------------------ -->
+    <section id="hero" class="section hero" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <h1 id="hero-title" class="hero-title">ArtClass 학원홈페이지 방문을 환영합니다</h1>
+        <p class="hero-subtitle">직장인과 학생, 노인분들 모두 수업 가능합니다.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">상담 신청하기</a>
+          <a href="#programs" class="btn btn-secondary">프로그램 둘러보기</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------
+         [SECTION 1: 강사 포트폴리오] (기능 1 · 필수)
+         강사 대표 작품 이미지 갤러리 + 작품별 제목/기법/설명
+         ------------------------------------------------------------ -->
+    <section id="instructor-portfolio" class="section instructor-portfolio" aria-labelledby="portfolio-title">
+      <div class="section-inner">
+        <header class="section-head">
+          <h2 id="portfolio-title" class="section-title">강사 포트폴리오</h2>
+          <p class="section-desc">강사의 대표 작품을 감상하세요.</p>
+        </header>
+
+        <!-- 작품 그리드 (data/portfolio.json → gallery.js 렌더링) -->
+        <ul id="portfolio-grid" class="portfolio-grid" aria-busy="true">
+          <li class="grid-status">작품을 불러오는 중입니다…</li>
+        </ul>
+      </div>
+
+      <!-- 작품 확대 보기 모달 (추후 기능 구현) -->
+      <div id="portfolio-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="portfolio-modal-title" hidden>
+        <div class="modal-content">
+          <button class="modal-close" type="button" aria-label="닫기">&times;</button>
+          <img src="" alt="" class="modal-image" />
+          <h3 id="portfolio-modal-title" class="modal-title"></h3>
+          <p class="modal-desc"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------
+         [SECTION 2: 수상실적] (기능 2 · 필수)
+         공모전 수상 / 전시 참여 / 자격증 등 경력 타임라인
+         ------------------------------------------------------------ -->
+    <section id="awards-timeline" class="section awards-timeline" aria-labelledby="awards-title">
+      <div class="section-inner">
+        <header class="section-head">
+          <h2 id="awards-title" class="section-title">수상실적 · 경력</h2>
+          <p class="section-desc">강사의 경력과 수상이력을 확인하세요.</p>
+        </header>
+
+        <!-- 연도별 타임라인 (data/awards.json → main.js 렌더링) -->
+        <ol id="awards-list" class="awards-list" aria-busy="true">
+          <li class="grid-status">불러오는 중입니다…</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------
+         [SECTION 3: 프로그램 안내] (기능 3 · 필수)
+         대상별(직장인/초등/시니어) 커리큘럼 · 수강료 · 정원 탭/카드
+         ------------------------------------------------------------ -->
+    <section id="programs" class="section programs" aria-labelledby="programs-title">
+      <div class="section-inner">
+        <header class="section-head">
+          <h2 id="programs-title" class="section-title">프로그램 안내</h2>
+          <p class="section-desc">대상에 맞는 맞춤 프로그램을 선택하세요.</p>
+        </header>
+
+        <!-- 대상별 탭 · 패널 (data/programs.json → main.js 렌더링) -->
+        <div id="program-tabs" class="program-tabs" role="tablist" aria-label="대상별 프로그램"></div>
+        <div id="program-panels" class="program-panels">
+          <p class="grid-status">프로그램 정보를 불러오는 중입니다…</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------
+         [SECTION 4: 수강 후기] (기능 4 · 필수)
+         별점 + 텍스트 후기 카드 슬라이드, 대상별 필터
+         ------------------------------------------------------------ -->
+    <section id="reviews" class="section reviews" aria-labelledby="reviews-title">
+      <div class="section-inner">
+        <header class="section-head">
+          <h2 id="reviews-title" class="section-title">수강 후기</h2>
+          <p class="section-desc">실제 수강생들의 생생한 후기입니다.</p>
+        </header>
+
+        <!-- 대상별 필터 -->
+        <div id="review-filters" class="review-filters" role="group" aria-label="후기 필터">
+          <button class="review-filter" data-filter="all" aria-pressed="true">전체</button>
+          <button class="review-filter" data-filter="office" aria-pressed="false">직장인</button>
+          <button class="review-filter" data-filter="parent" aria-pressed="false">학부모</button>
+          <button class="review-filter" data-filter="senior" aria-pressed="false">시니어</button>
+        </div>
+
+        <!-- 후기 카드 목록 (data/reviews.json → main.js 렌더링) -->
+        <ul id="review-list" class="review-list" aria-busy="true">
+          <li class="grid-status">후기를 불러오는 중입니다…</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------
+         [SECTION 5: 수강생 작품 갤러리] (기능 7 · 2차 개발)
+         수강생 결과물 그리드 + SNS 공유 버튼
+         ------------------------------------------------------------ -->
+    <section id="student-gallery" class="section student-gallery" aria-labelledby="gallery-title">
+      <div class="section-inner">
+        <header class="section-head">
+          <h2 id="gallery-title" class="section-title">수강생 작품 갤러리</h2>
+          <p class="section-desc">수업을 통해 완성한 수강생들의 작품입니다.</p>
+        </header>
+
+        <!-- 작품 그리드 (data/gallery.json → gallery.js 렌더링) -->
+        <ul id="gallery-grid" class="gallery-grid" aria-busy="true">
+          <li class="grid-status">작품을 불러오는 중입니다…</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------
+         [SECTION 6: 오시는 길 · 시간표] (기능 6 · 필수)
+         지도 임베드 + 요일/시간대별 수업 시간표
+         ------------------------------------------------------------ -->
+    <section id="location-schedule" class="section location-schedule" aria-labelledby="location-title">
+      <div class="section-inner">
+        <header class="section-head">
+          <h2 id="location-title" class="section-title">오시는 길 · 수업 시간표</h2>
+          <p class="section-desc">학원 위치와 수업 시간을 확인하세요.</p>
+        </header>
+
+        <div class="location-schedule-wrap">
+          <!-- 지도 영역 (카카오맵/네이버 지도 임베드 예정) -->
+          <div id="map-container" class="map-container">
+            <p class="map-placeholder">지도 영역 (임베드 예정)</p>
+          </div>
+
+          <!-- 학원 기본 정보 -->
+          <address id="academy-info" class="academy-info">
+            <p class="academy-address">주소</p>
+            <p class="academy-tel"><a href="tel:">전화번호</a></p>
+          </address>
+        </div>
+
+        <!-- 수업 시간표 -->
+        <div class="schedule-wrap">
+          <h3 class="schedule-title">수업 시간표</h3>
+          <!-- 시간표 (data/schedule.json → main.js 렌더링) -->
+          <table id="schedule-table" class="schedule-table">
+            <caption class="sr-only">요일별 · 시간대별 수업 시간표</caption>
+            <thead id="schedule-head"></thead>
+            <tbody id="schedule-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------
+         [SECTION 7: 상담 신청] (기능 5 · 필수)
+         상담 신청 폼 + 전화 · 카카오톡 원클릭 연결
+         ------------------------------------------------------------ -->
+    <section id="contact" class="section contact" aria-labelledby="contact-title">
+      <div class="section-inner">
+        <header class="section-head">
+          <h2 id="contact-title" class="section-title">상담 신청</h2>
+          <p class="section-desc">궁금한 점을 남겨주시면 빠르게 안내해 드립니다.</p>
+        </header>
+
+        <!-- 상담 신청 폼 (form.js 에서 클라이언트 처리) -->
+        <form id="contact-form" class="contact-form" novalidate>
+          <div class="form-field">
+            <label for="field-name">이름</label>
+            <input type="text" id="field-name" name="name" required />
+          </div>
+          <div class="form-field">
+            <label for="field-phone">연락처</label>
+            <input type="tel" id="field-phone" name="phone" required />
+          </div>
+          <div class="form-field">
+            <label for="field-program">관심 프로그램</label>
+            <select id="field-program" name="program">
+              <option value="">선택하세요</option>
+              <option value="office">직장인 취미반</option>
+              <option value="kids">초등 미술반</option>
+              <option value="senior">시니어반</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="field-message">문의 내용</label>
+            <textarea id="field-message" name="message" rows="4"></textarea>
+          </div>
+          <div class="form-field form-field-consent">
+            <input type="checkbox" id="field-consent" name="consent" required />
+            <label for="field-consent">개인정보 수집·이용에 동의합니다.</label>
+          </div>
+          <button type="submit" class="btn btn-primary">상담 신청하기</button>
+        </form>
+
+        <!-- 제출 완료 메시지 (추후 표시) -->
+        <p id="form-result" class="form-result" role="status" hidden>접수가 완료되었습니다.</p>
+
+        <!-- 원클릭 연락 수단 -->
+        <div class="contact-quick">
+          <a href="tel:" id="quick-call" class="btn btn-secondary">전화 상담</a>
+          <a href="#" id="quick-kakao" class="btn btn-kakao">카카오톡 상담</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       [FOOTER] 전역 푸터
+       ============================================================ -->
+  <footer id="site-footer" class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-academy">ArtClass 미술학원</p>
+      <address class="footer-info">
+        <span class="footer-address">주소</span>
+        <span class="footer-tel">전화번호</span>
+      </address>
+      <p class="footer-copyright">&copy; 2026 ArtClass. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- 스크립트 (data.js 를 가장 먼저 로드) -->
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/gallery.js" defer></script>
+  <script src="js/form.js" defer></script>
+
+</body>
+</html>

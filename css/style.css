@@ -516,19 +516,9 @@ button {
   color: var(--color-body);
 }
 
-/* 강사 포트폴리오 섹션 전체 폰트 20% 확대 */
+/* 강사 포트폴리오: 제목만 20% 확대 (본문은 원래 크기) */
 #instructor-portfolio .section-title {
   font-size: 33.6px; /* 28 → 33.6 */
-}
-#instructor-portfolio .section-desc {
-  font-size: 19.2px; /* 16 → 19.2 */
-}
-#instructor-portfolio .portfolio-item-title {
-  font-size: 19.2px; /* 16 → 19.2 */
-}
-#instructor-portfolio .portfolio-item-technique,
-#instructor-portfolio .portfolio-item-desc {
-  font-size: 16.8px; /* 14 → 16.8 */
 }
 
 /* ------------------------------------------------------------
@@ -604,7 +594,7 @@ button {
   background: transparent;
   border: none;
   padding: var(--space-base) var(--space-xs);
-  font-size: 19.2px;
+  font-size: 16px;
   font-weight: 600;
   color: var(--color-muted);
   border-bottom: 2px solid transparent;
@@ -774,12 +764,9 @@ button {
   font-weight: 700;
   color: var(--color-ink);
 }
-/* #programs 섹션 헤더 폰트 20% 확대 */
+/* 프로그램 안내: 제목만 20% 확대 (본문은 원래 크기) */
 #programs .section-title {
   font-size: 33.6px; /* 28 → 33.6 */
-}
-#programs .section-desc {
-  font-size: 19.2px; /* 16 → 19.2 */
 }
 
 /* ------------------------------------------------------------
@@ -839,22 +826,9 @@ button {
   color: var(--color-muted);
 }
 
-/* 수강 후기 섹션 전체 폰트 20% 확대 */
+/* 수강 후기: 제목만 20% 확대 (본문은 원래 크기) */
 #reviews .section-title {
   font-size: 33.6px; /* 28 → 33.6 */
-}
-#reviews .section-desc {
-  font-size: 19.2px; /* 16 → 19.2 */
-}
-#reviews .review-filter {
-  font-size: 16.8px; /* 14 → 16.8 */
-}
-#reviews .review-rating,
-#reviews .review-text {
-  font-size: 19.2px; /* 16 → 19.2 */
-}
-#reviews .review-author {
-  font-size: 16.8px; /* 14 → 16.8 */
 }
 
 /* ------------------------------------------------------------

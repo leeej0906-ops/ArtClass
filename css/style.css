@@ -174,6 +174,36 @@ button {
   margin-bottom: var(--space-xl);
 }
 
+/* 강사 포트폴리오: 제목·설명만 가운데 정렬 */
+#instructor-portfolio .section-head {
+  text-align: center;
+}
+
+/* 수상실적 · 경력: 제목·설명만 가운데 정렬 */
+#awards-timeline .section-head {
+  text-align: center;
+}
+
+/* 프로그램 안내: 제목·설명만 가운데 정렬 */
+#programs .section-head {
+  text-align: center;
+}
+
+/* 수강 후기: 제목·설명만 가운데 정렬 */
+#reviews .section-head {
+  text-align: center;
+}
+
+/* 수강생 작품 갤러리: 제목·설명만 가운데 정렬 */
+#student-gallery .section-head {
+  text-align: center;
+}
+
+/* 오시는 길: 제목·설명만 가운데 정렬 */
+#location-schedule .section-head {
+  text-align: center;
+}
+
 .section-title {
   font-size: 28px;
   font-weight: 700;
@@ -486,6 +516,21 @@ button {
   color: var(--color-body);
 }
 
+/* 강사 포트폴리오 섹션 전체 폰트 20% 확대 */
+#instructor-portfolio .section-title {
+  font-size: 33.6px; /* 28 → 33.6 */
+}
+#instructor-portfolio .section-desc {
+  font-size: 19.2px; /* 16 → 19.2 */
+}
+#instructor-portfolio .portfolio-item-title {
+  font-size: 19.2px; /* 16 → 19.2 */
+}
+#instructor-portfolio .portfolio-item-technique,
+#instructor-portfolio .portfolio-item-desc {
+  font-size: 16.8px; /* 14 → 16.8 */
+}
+
 /* ------------------------------------------------------------
    8. 수상실적 타임라인
    ------------------------------------------------------------ */
@@ -792,6 +837,24 @@ button {
   font-size: 14px;
   font-weight: 600;
   color: var(--color-muted);
+}
+
+/* 수강 후기 섹션 전체 폰트 20% 확대 */
+#reviews .section-title {
+  font-size: 33.6px; /* 28 → 33.6 */
+}
+#reviews .section-desc {
+  font-size: 19.2px; /* 16 → 19.2 */
+}
+#reviews .review-filter {
+  font-size: 16.8px; /* 14 → 16.8 */
+}
+#reviews .review-rating,
+#reviews .review-text {
+  font-size: 19.2px; /* 16 → 19.2 */
+}
+#reviews .review-author {
+  font-size: 16.8px; /* 14 → 16.8 */
 }
 
 /* ------------------------------------------------------------

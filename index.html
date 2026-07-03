@@ -13,6 +13,11 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
+  <!-- 웹폰트: Pretendard (요즘 국내 웹에서 가장 많이 쓰는 트렌디 폰트) -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
+  />
 
   <!-- 스타일 -->
   <link rel="stylesheet" href="css/style.css" />
@@ -47,7 +52,7 @@
           <li><a href="#programs">프로그램 안내</a></li>
           <li><a href="#reviews">수강 후기</a></li>
           <li><a href="#student-gallery">작품 갤러리</a></li>
-          <li><a href="#location-schedule">오시는 길 · 시간표</a></li>
+          <li><a href="#location-schedule">오시는 길</a></li>
           <li><a href="#contact">상담 신청</a></li>
         </ul>
       </nav>
@@ -196,8 +201,8 @@
     <section id="location-schedule" class="section location-schedule" aria-labelledby="location-title">
       <div class="section-inner">
         <header class="section-head">
-          <h2 id="location-title" class="section-title">오시는 길 · 수업 시간표</h2>
-          <p class="section-desc">학원 위치와 수업 시간을 확인하세요.</p>
+          <h2 id="location-title" class="section-title">오시는 길</h2>
+          <p class="section-desc">학원 위치를 확인하세요.</p>
         </header>
 
         <div class="location-schedule-wrap">
@@ -218,17 +223,6 @@
             <p class="academy-address">주소</p>
             <p class="academy-tel"><a href="tel:">전화번호</a></p>
           </address>
-        </div>
-
-        <!-- 수업 시간표 -->
-        <div class="schedule-wrap">
-          <h3 class="schedule-title">수업 시간표</h3>
-          <!-- 시간표 (data/schedule.json → main.js 렌더링) -->
-          <table id="schedule-table" class="schedule-table">
-            <caption class="sr-only">요일별 · 시간대별 수업 시간표</caption>
-            <thead id="schedule-head"></thead>
-            <tbody id="schedule-body"></tbody>
-          </table>
         </div>
       </div>
     </section>

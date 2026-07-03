@@ -43,6 +43,15 @@
   .location-schedule-wrap {
     grid-template-columns: 1fr;
   }
+
+  /* 프로그램: 2단 → 세로 스택 (사진/후기 먼저) */
+  .program-layout {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+  .program-aside {
+    order: -1;
+  }
 }
 
 /* ------------------------------------------------------------
@@ -134,11 +143,19 @@
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
   }
+  .program-tabs {
+    gap: var(--space-base);
+    justify-content: flex-start;
+  }
   .program-tab {
     white-space: nowrap;
   }
-  .program-panel {
-    padding: var(--space-lg);
+  /* 커리큘럼 / 시간표 카드도 1열 스택 */
+  .program-cards {
+    grid-template-columns: 1fr;
+  }
+  .program-name {
+    font-size: 24px;
   }
 
   /* 원클릭 연락: 세로 스택 */

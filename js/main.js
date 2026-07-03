@@ -84,6 +84,7 @@
       var panelId = 'panel-' + program.id;
       var isFirst = index === 0;
 
+      /* --- 탭 (아이콘 + 라벨) --- */
       var tab = document.createElement('button');
       tab.className = 'program-tab';
       tab.type = 'button';
@@ -91,9 +92,17 @@
       tab.setAttribute('role', 'tab');
       tab.setAttribute('aria-controls', panelId);
       tab.setAttribute('aria-selected', String(isFirst));
-      tab.textContent = program.label || program.name;
+      if (program.icon) {
+        var tabIcon = document.createElement('span');
+        tabIcon.className = 'program-tab-icon';
+        tabIcon.setAttribute('aria-hidden', 'true');
+        tabIcon.textContent = program.icon;
+        tab.appendChild(tabIcon);
+      }
+      tab.appendChild(document.createTextNode(program.label || program.name));
       tablist.appendChild(tab);
 
+      /* --- 패널 --- */
       var panel = document.createElement('div');
       panel.className = 'program-panel';
       panel.id = panelId;
@@ -101,28 +110,111 @@
       panel.setAttribute('aria-labelledby', tabId);
       if (!isFirst) panel.hidden = true;
 
+      var layout = document.createElement('div');
+      layout.className = 'program-layout';
+
+      /* 좌측: 제목 · 설명 · 카드 2종 */
+      var main = document.createElement('div');
+      main.className = 'program-main';
+
       var name = document.createElement('h3');
       name.className = 'program-name';
       name.textContent = program.name;
 
-      var curriculum = document.createElement('p');
-      curriculum.className = 'program-curriculum';
-      curriculum.textContent = program.curriculum;
+      var desc = document.createElement('p');
+      desc.className = 'program-desc';
+      desc.textContent = program.description || '';
+
+      var cards = document.createElement('div');
+      cards.className = 'program-cards';
+
+      /* 커리큘럼 카드 */
+      var curCard = document.createElement('div');
+      curCard.className = 'program-card';
+      var curTitle = document.createElement('h4');
+      curTitle.className = 'program-card-title';
+      curTitle.innerHTML = '<span class="program-card-icon" aria-hidden="true">📖</span>커리큘럼';
+      curCard.appendChild(curTitle);
+      var curList = document.createElement('ul');
+      curList.className = 'program-checklist';
+      (program.curriculum || []).forEach(function (line) {
+        var li = document.createElement('li');
+        li.textContent = line;
+        curList.appendChild(li);
+      });
+      curCard.appendChild(curList);
+
+      /* 시간표 & 수강료 카드 */
+      var infoCard = document.createElement('div');
+      infoCard.className = 'program-card';
+      var infoTitle = document.createElement('h4');
+      infoTitle.className = 'program-card-title';
+      infoTitle.innerHTML = '<span class="program-card-icon" aria-hidden="true">🕐</span>시간표 &amp; 수강료';
+      infoCard.appendChild(infoTitle);
+
+      var sched = document.createElement('div');
+      sched.className = 'program-schedule';
+      (program.schedule || []).forEach(function (s) {
+        var slot = document.createElement('div');
+        slot.className = 'program-slot';
+        var sl = document.createElement('span');
+        sl.className = 'slot-label';
+        sl.textContent = s.label;
+        var st = document.createElement('span');
+        st.className = 'slot-time';
+        st.textContent = s.time;
+        slot.append(sl, st);
+        sched.appendChild(slot);
+      });
+      infoCard.appendChild(sched);
+
+      var divider = document.createElement('hr');
+      divider.className = 'program-divider';
+      infoCard.appendChild(divider);
 
       var price = document.createElement('p');
       price.className = 'program-price';
-      price.textContent = '수강료 · ' + program.price;
+      price.textContent = program.price;
+      infoCard.appendChild(price);
 
-      var capacity = document.createElement('p');
-      capacity.className = 'program-capacity';
-      capacity.textContent = program.capacity;
+      if (program.priceNote) {
+        var note = document.createElement('p');
+        note.className = 'program-price-note';
+        note.textContent = program.priceNote;
+        infoCard.appendChild(note);
+      }
 
-      var cta = document.createElement('a');
-      cta.className = 'btn btn-primary';
-      cta.href = '#contact';
-      cta.textContent = '상담 신청';
+      cards.append(curCard, infoCard);
+      main.append(name, desc, cards);
 
-      panel.append(name, curriculum, price, capacity, cta);
+      /* 우측: 사진 · 후기 카드 · CTA */
+      var aside = document.createElement('aside');
+      aside.className = 'program-aside';
+
+      if (program.image) {
+        var photo = document.createElement('img');
+        photo.className = 'program-photo';
+        photo.src = program.image;
+        photo.alt = program.imageAlt || program.name;
+        photo.loading = 'lazy';
+        aside.appendChild(photo);
+      }
+
+      if (program.testimonial) {
+        var quoteCard = document.createElement('div');
+        quoteCard.className = 'program-quote-card';
+        var quote = document.createElement('blockquote');
+        quote.className = 'program-quote';
+        quote.textContent = '“' + program.testimonial.text + '”';
+        var author = document.createElement('p');
+        author.className = 'program-quote-author';
+        author.textContent = '— ' + program.testimonial.author;
+        quoteCard.append(quote, author);
+        aside.appendChild(quoteCard);
+      }
+
+      layout.append(main, aside);
+      panel.appendChild(layout);
       panels.appendChild(panel);
     });
 
